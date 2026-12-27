@@ -6,20 +6,42 @@
         "description": "Konfiguriere deinen PVOutput-System-Upload. Du kannst mehrere Einträge für mehrere Systeme hinzufügen.",
         "data": {
           "name": "Name (z.B. Garage oder Dach)",
-          "api_key": "PVOutput API-Schlüssel",
-          "system_id": "PVOutput System-ID",
           "power_entity": "Entität: Aktuelle Leistung (W)",
           "energy_entity": "Entität: Tagesertrag (Wh)",
           "temperature_entity": "Entität: Temperatur (°C, optional)",
           "upload_interval": "Upload-Intervall (Minuten)",
-          "window_mode": "Modus des Upload-Zeitfensters",
-          "sun_offset": "Sonnen-Offset (Minuten)",
-          "start_time": "Upload-Startzeit (HH:MM)",
-          "end_time": "Upload-Endzeit (HH:MM)"
+          "window_mode": "Modus des Upload-Zeitfensters"
         },
         "data_description": {
-          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang.",
-          "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
+          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang."
+        },
+        "sections": {
+          "connection": {
+            "name": "PVOutput-Verbindung",
+            "description": "Zugangsdaten deines PVOutput-Systems.",
+            "data": {
+              "api_key": "PVOutput API-Schlüssel",
+              "system_id": "PVOutput System-ID"
+            }
+          },
+          "window_fixed": {
+            "name": "Feste Uhrzeiten (nur bei Modus „fixed“)",
+            "description": "Beginn und Ende des Upload-Zeitfensters.",
+            "data": {
+              "start_time": "Upload-Startzeit (HH:MM)",
+              "end_time": "Upload-Endzeit (HH:MM)"
+            }
+          },
+          "window_sun": {
+            "name": "Sonnenauf-/-untergang (nur bei Modus „sun“)",
+            "description": "Upload-Zeitfenster relativ zu Sonnenauf- und -untergang.",
+            "data": {
+              "sun_offset": "Sonnen-Offset (Minuten)"
+            },
+            "data_description": {
+              "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
+            }
+          }
         }
       }
     },
@@ -41,14 +63,38 @@
           "energy_entity": "Entität: Tagesertrag (Wh)",
           "temperature_entity": "Entität: Temperatur (°C, optional)",
           "upload_interval": "Upload-Intervall (Minuten)",
-          "window_mode": "Modus des Upload-Zeitfensters",
-          "sun_offset": "Sonnen-Offset (Minuten)",
-          "start_time": "Upload-Startzeit (HH:MM)",
-          "end_time": "Upload-Endzeit (HH:MM)"
+          "window_mode": "Modus des Upload-Zeitfensters"
         },
         "data_description": {
-          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang.",
-          "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
+          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang."
+        },
+        "sections": {
+          "connection": {
+            "name": "PVOutput-Verbindung",
+            "description": "Zugangsdaten deines PVOutput-Systems.",
+            "data": {
+              "api_key": "PVOutput API-Schlüssel",
+              "system_id": "PVOutput System-ID"
+            }
+          },
+          "window_fixed": {
+            "name": "Feste Uhrzeiten (nur bei Modus „fixed“)",
+            "description": "Beginn und Ende des Upload-Zeitfensters.",
+            "data": {
+              "start_time": "Upload-Startzeit (HH:MM)",
+              "end_time": "Upload-Endzeit (HH:MM)"
+            }
+          },
+          "window_sun": {
+            "name": "Sonnenauf-/-untergang (nur bei Modus „sun“)",
+            "description": "Upload-Zeitfenster relativ zu Sonnenauf- und -untergang.",
+            "data": {
+              "sun_offset": "Sonnen-Offset (Minuten)"
+            },
+            "data_description": {
+              "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
+            }
+          }
         }
       }
     }

@@ -1,7 +1,7 @@
 {
   "domain": "pvoutput_uploader",
   "name": "PVOutput Uploader",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "documentation": "https://github.com/adahmen/ha-pvoutput-uploader",
   "issue_tracker": "https://github.com/adahmen/ha-pvoutput-uploader/issues",
   "dependencies": [],

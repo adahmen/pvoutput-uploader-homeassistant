@@ -44,11 +44,13 @@ A Home Assistant custom integration that uploads solar PV data from your HA sens
    - **Start time**: When to start uploading (default: 06:00, only used with `fixed`)
    - **End time**: When to stop uploading (default: 22:00, only used with `fixed`)
 
+All settings except the name can be changed later in the integration's options, including API key and System ID.
+
 4. Repeat for each PVOutput system (e.g. add a second entry for your second system)
 
 ## Requirements
 
-- Home Assistant 2023.1.0 or newer
+- Home Assistant 2024.7.0 or newer
 - A [PVOutput.org](https://pvoutput.org) account with API access enabled
 - Existing HA sensors providing power (W) and daily energy (Wh) values
 

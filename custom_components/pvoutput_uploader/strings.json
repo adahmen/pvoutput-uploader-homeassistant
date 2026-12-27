@@ -6,20 +6,42 @@
         "description": "Configure your PVOutput system upload.",
         "data": {
           "name": "Name (e.g. Garage or Dach)",
-          "api_key": "PVOutput API Key",
-          "system_id": "PVOutput System ID",
           "power_entity": "Entity: Current Power (W)",
           "energy_entity": "Entity: Daily Energy (Wh)",
           "temperature_entity": "Entity: Temperature (°C, optional)",
           "upload_interval": "Upload interval (minutes)",
-          "window_mode": "Upload window mode",
-          "sun_offset": "Sun offset (minutes)",
-          "start_time": "Upload start time (HH:MM)",
-          "end_time": "Upload end time (HH:MM)"
+          "window_mode": "Upload window mode"
         },
         "data_description": {
-          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset.",
-          "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
+          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset."
+        },
+        "sections": {
+          "connection": {
+            "name": "PVOutput connection",
+            "description": "Credentials of your PVOutput system.",
+            "data": {
+              "api_key": "PVOutput API Key",
+              "system_id": "PVOutput System ID"
+            }
+          },
+          "window_fixed": {
+            "name": "Fixed times (only in “fixed” mode)",
+            "description": "Start and end of the upload window.",
+            "data": {
+              "start_time": "Upload start time (HH:MM)",
+              "end_time": "Upload end time (HH:MM)"
+            }
+          },
+          "window_sun": {
+            "name": "Sunrise / sunset (only in “sun” mode)",
+            "description": "Upload window relative to sunrise and sunset.",
+            "data": {
+              "sun_offset": "Sun offset (minutes)"
+            },
+            "data_description": {
+              "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
+            }
+          }
         }
       }
     },
@@ -41,14 +63,38 @@
           "energy_entity": "Entity: Daily Energy (Wh)",
           "temperature_entity": "Entity: Temperature (°C, optional)",
           "upload_interval": "Upload interval (minutes)",
-          "window_mode": "Upload window mode",
-          "sun_offset": "Sun offset (minutes)",
-          "start_time": "Upload start time (HH:MM)",
-          "end_time": "Upload end time (HH:MM)"
+          "window_mode": "Upload window mode"
         },
         "data_description": {
-          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset.",
-          "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
+          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset."
+        },
+        "sections": {
+          "connection": {
+            "name": "PVOutput connection",
+            "description": "Credentials of your PVOutput system.",
+            "data": {
+              "api_key": "PVOutput API Key",
+              "system_id": "PVOutput System ID"
+            }
+          },
+          "window_fixed": {
+            "name": "Fixed times (only in “fixed” mode)",
+            "description": "Start and end of the upload window.",
+            "data": {
+              "start_time": "Upload start time (HH:MM)",
+              "end_time": "Upload end time (HH:MM)"
+            }
+          },
+          "window_sun": {
+            "name": "Sunrise / sunset (only in “sun” mode)",
+            "description": "Upload window relative to sunrise and sunset.",
+            "data": {
+              "sun_offset": "Sun offset (minutes)"
+            },
+            "data_description": {
+              "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
+            }
+          }
         }
       }
     }
