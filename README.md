@@ -9,7 +9,7 @@ A Home Assistant custom integration that uploads solar PV data from your HA sens
 - Upload power and energy data to PVOutput every 5 minutes (configurable)
 - Support for multiple PVOutput systems (e.g. Garage + Roof)
 - Optional temperature upload
-- Configurable upload time window (default: 06:00–22:00)
+- Configurable upload time window: fixed times (default: 06:00–22:00) or coupled to sunrise/sunset
 - UI-based configuration (no YAML needed)
 - Uses existing HA sensor entities as data source
 
@@ -39,8 +39,10 @@ A Home Assistant custom integration that uploads solar PV data from your HA sens
    - **Energy entity**: HA sensor with daily energy in Wh
    - **Temperature entity**: HA sensor with temperature in °C (optional)
    - **Upload interval**: How often to upload (default: 5 minutes)
-   - **Start time**: When to start uploading (default: 06:00)
-   - **End time**: When to stop uploading (default: 22:00)
+   - **Window mode**: `fixed` uses start and end time, `sun` follows sunrise and sunset at your Home Assistant location (default: `fixed`)
+   - **Sun offset**: Minutes to start before sunrise and stop after sunset, 0–180 (default: 60, only used with `sun`). During polar day or night, data is always uploaded.
+   - **Start time**: When to start uploading (default: 06:00, only used with `fixed`)
+   - **End time**: When to stop uploading (default: 22:00, only used with `fixed`)
 
 4. Repeat for each PVOutput system (e.g. add a second entry for your second system)
 

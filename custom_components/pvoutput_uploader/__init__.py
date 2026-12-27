@@ -8,8 +8,10 @@ from datetime import datetime, time
 import aiohttp
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import SUN_EVENT_SUNRISE, SUN_EVENT_SUNSET
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.sun import get_astral_event_date
 from homeassistant.util import dt as dt_util
 from datetime import timedelta
 
@@ -19,12 +21,16 @@ from .const import (
     CONF_END_TIME,
     CONF_POWER_ENTITY,
     CONF_START_TIME,
+    CONF_SUN_OFFSET,
     CONF_SYSTEM_ID,
     CONF_TEMPERATURE_ENTITY,
     CONF_UPLOAD_INTERVAL,
+    CONF_WINDOW_MODE,
     DEFAULT_END_TIME,
     DEFAULT_START_TIME,
+    DEFAULT_SUN_OFFSET,
     DEFAULT_UPLOAD_INTERVAL,
+    DEFAULT_WINDOW_MODE,
     DOMAIN,
     PVOUTPUT_URL,
 )
@@ -83,6 +89,21 @@ class PVOutputUploader:
 
     def _is_within_upload_window(self) -> bool:
         """Check if current time is within the configured upload window."""
+        if self.config.get(CONF_WINDOW_MODE, DEFAULT_WINDOW_MODE) == "sun":
+            offset = timedelta(
+                minutes=int(self.config.get(CONF_SUN_OFFSET, DEFAULT_SUN_OFFSET))
+            )
+            today = dt_util.now().date()
+            sunrise = get_astral_event_date(self.hass, SUN_EVENT_SUNRISE, today)
+            sunset = get_astral_event_date(self.hass, SUN_EVENT_SUNSET, today)
+
+            # Polar day/night: no sunrise or sunset, always upload
+            if sunrise is None or sunset is None:
+                return True
+
+            # All datetimes are timezone-aware, so they compare directly
+            return sunrise - offset <= dt_util.now() <= sunset + offset
+
         now = dt_util.now().time()
 
         start_str = self.config.get(CONF_START_TIME, DEFAULT_START_TIME)

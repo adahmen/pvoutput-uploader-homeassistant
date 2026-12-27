@@ -12,8 +12,14 @@
           "energy_entity": "Entität: Tagesertrag (Wh)",
           "temperature_entity": "Entität: Temperatur (°C, optional)",
           "upload_interval": "Upload-Intervall (Minuten)",
+          "window_mode": "Modus des Upload-Zeitfensters",
+          "sun_offset": "Sonnen-Offset (Minuten)",
           "start_time": "Upload-Startzeit (HH:MM)",
           "end_time": "Upload-Endzeit (HH:MM)"
+        },
+        "data_description": {
+          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang.",
+          "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
         }
       }
     },
@@ -35,9 +41,23 @@
           "energy_entity": "Entität: Tagesertrag (Wh)",
           "temperature_entity": "Entität: Temperatur (°C, optional)",
           "upload_interval": "Upload-Intervall (Minuten)",
+          "window_mode": "Modus des Upload-Zeitfensters",
+          "sun_offset": "Sonnen-Offset (Minuten)",
           "start_time": "Upload-Startzeit (HH:MM)",
           "end_time": "Upload-Endzeit (HH:MM)"
+        },
+        "data_description": {
+          "window_mode": "Feste Uhrzeiten nutzen Start- und Endzeit. Sonne nutzt Sonnenauf- und -untergang.",
+          "sun_offset": "Minuten vor Sonnenaufgang und nach Sonnenuntergang. Nur im Sonnen-Modus."
         }
+      }
+    }
+  },
+  "selector": {
+    "window_mode": {
+      "options": {
+        "fixed": "Feste Uhrzeiten",
+        "sun": "Sonnenauf-/-untergang"
       }
     }
   }

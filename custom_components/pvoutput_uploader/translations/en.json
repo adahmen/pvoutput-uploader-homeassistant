@@ -12,8 +12,14 @@
           "energy_entity": "Entity: Daily Energy (Wh)",
           "temperature_entity": "Entity: Temperature (°C, optional)",
           "upload_interval": "Upload interval (minutes)",
+          "window_mode": "Upload window mode",
+          "sun_offset": "Sun offset (minutes)",
           "start_time": "Upload start time (HH:MM)",
           "end_time": "Upload end time (HH:MM)"
+        },
+        "data_description": {
+          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset.",
+          "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
         }
       }
     },
@@ -35,9 +41,23 @@
           "energy_entity": "Entity: Daily Energy (Wh)",
           "temperature_entity": "Entity: Temperature (°C, optional)",
           "upload_interval": "Upload interval (minutes)",
+          "window_mode": "Upload window mode",
+          "sun_offset": "Sun offset (minutes)",
           "start_time": "Upload start time (HH:MM)",
           "end_time": "Upload end time (HH:MM)"
+        },
+        "data_description": {
+          "window_mode": "Fixed times use start and end time. Sun uses sunrise and sunset.",
+          "sun_offset": "Minutes before sunrise and after sunset. Only used in sun mode."
         }
+      }
+    }
+  },
+  "selector": {
+    "window_mode": {
+      "options": {
+        "fixed": "Fixed times",
+        "sun": "Sunrise / sunset"
       }
     }
   }

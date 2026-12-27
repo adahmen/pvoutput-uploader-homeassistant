@@ -13,12 +13,16 @@ from .const import (
     CONF_NAME,
     CONF_POWER_ENTITY,
     CONF_START_TIME,
+    CONF_SUN_OFFSET,
     CONF_SYSTEM_ID,
     CONF_TEMPERATURE_ENTITY,
     CONF_UPLOAD_INTERVAL,
+    CONF_WINDOW_MODE,
     DEFAULT_END_TIME,
     DEFAULT_START_TIME,
+    DEFAULT_SUN_OFFSET,
     DEFAULT_UPLOAD_INTERVAL,
+    DEFAULT_WINDOW_MODE,
     DOMAIN,
 )
 
@@ -59,6 +63,12 @@ class PVOutputUploaderConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Optional(CONF_UPLOAD_INTERVAL, default=DEFAULT_UPLOAD_INTERVAL): selector.NumberSelector(
                     selector.NumberSelectorConfig(min=5, max=60, step=5, mode="box")
                 ),
+                vol.Optional(CONF_WINDOW_MODE, default=DEFAULT_WINDOW_MODE): selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=["fixed", "sun"], translation_key="window_mode")
+                ),
+                vol.Optional(CONF_SUN_OFFSET, default=DEFAULT_SUN_OFFSET): selector.NumberSelector(
+                    selector.NumberSelectorConfig(min=0, max=180, step=5, mode="box")
+                ),
                 vol.Optional(CONF_START_TIME, default=DEFAULT_START_TIME): str,
                 vol.Optional(CONF_END_TIME, default=DEFAULT_END_TIME): str,
             }),
@@ -95,6 +105,12 @@ class PVOutputUploaderOptionsFlow(config_entries.OptionsFlow):
                 ),
                 vol.Optional(CONF_UPLOAD_INTERVAL, default=current.get(CONF_UPLOAD_INTERVAL, DEFAULT_UPLOAD_INTERVAL)): selector.NumberSelector(
                     selector.NumberSelectorConfig(min=5, max=60, step=5, mode="box")
+                ),
+                vol.Optional(CONF_WINDOW_MODE, default=current.get(CONF_WINDOW_MODE, DEFAULT_WINDOW_MODE)): selector.SelectSelector(
+                    selector.SelectSelectorConfig(options=["fixed", "sun"], translation_key="window_mode")
+                ),
+                vol.Optional(CONF_SUN_OFFSET, default=current.get(CONF_SUN_OFFSET, DEFAULT_SUN_OFFSET)): selector.NumberSelector(
+                    selector.NumberSelectorConfig(min=0, max=180, step=5, mode="box")
                 ),
                 vol.Optional(CONF_START_TIME, default=current.get(CONF_START_TIME, DEFAULT_START_TIME)): str,
                 vol.Optional(CONF_END_TIME, default=current.get(CONF_END_TIME, DEFAULT_END_TIME)): str,
