@@ -18,7 +18,7 @@ A Home Assistant custom integration that uploads solar PV data from your HA sens
 1. Open HACS in Home Assistant
 2. Go to **Integrations**
 3. Click the three dots (⋮) → **Custom repositories**
-4. Add: `https://github.com/adahmen/ha-pvoutput-uploader` as **Integration**
+4. Add: `https://github.com/adahmen/pvoutput-uploader-homeassistant` as **Integration**
 5. Find **PVOutput Uploader** in HACS and install it
 6. Restart Home Assistant
 
